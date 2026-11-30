@@ -1,0 +1,171 @@
+{
+  "stage": "pilot",
+  "decision": "PASS",
+  "by_scale": {
+    "S1": {
+      "outer_trials": 5,
+      "branches": 20,
+      "unique_seed_delta_prefixes": 20,
+      "unique_accepted_search_histories": 1,
+      "unique_native_returned_assignments": 1,
+      "unique_final_branch_plans": 1,
+      "unique_final_outer_plans": 1,
+      "distinct_outer_metric_pairs": 1,
+      "retained_initial": 0,
+      "improved_both": 5,
+      "physical_attempts": 440,
+      "physical_feasible": 440,
+      "adopted": 420,
+      "native_local_optima": 0,
+      "native_stop_counts": {
+        "check_limit": 20
+      }
+    },
+    "S2": {
+      "outer_trials": 5,
+      "branches": 20,
+      "unique_seed_delta_prefixes": 20,
+      "unique_accepted_search_histories": 1,
+      "unique_native_returned_assignments": 1,
+      "unique_final_branch_plans": 1,
+      "unique_final_outer_plans": 1,
+      "distinct_outer_metric_pairs": 1,
+      "retained_initial": 0,
+      "improved_both": 5,
+      "physical_attempts": 540,
+      "physical_feasible": 540,
+      "adopted": 380,
+      "native_local_optima": 0,
+      "native_stop_counts": {
+        "check_limit": 20
+      }
+    },
+    "S3": {
+      "outer_trials": 5,
+      "branches": 20,
+      "unique_seed_delta_prefixes": 20,
+      "unique_accepted_search_histories": 3,
+      "unique_native_returned_assignments": 2,
+      "unique_final_branch_plans": 2,
+      "unique_final_outer_plans": 2,
+      "distinct_outer_metric_pairs": 2,
+      "retained_initial": 0,
+      "improved_both": 5,
+      "physical_attempts": 1164,
+      "physical_feasible": 1164,
+      "adopted": 522,
+      "native_local_optima": 0,
+      "native_stop_counts": {
+        "check_limit": 20
+      }
+    }
+  },
+  "outer_trials": 15,
+  "branches": 60,
+  "independent_recalculation": true,
+  "selection_matches_qaoa": true,
+  "seed_intervention": {
+    "S1": {
+      "same_seed_exact_replay": true,
+      "routing_seed": 804672508,
+      "original_operator_seed": 800705698,
+      "alternative_operator_seed": 1884376747,
+      "original": {
+        "delta_prefix_hash": "e78a86b2221047d2353f992a5fab2a30d8ebf6e5bf16616436b30a8713a9ff03",
+        "native_history_hash": "581ee06b4efc4063ae0d60fc6781894ba2861078316dfb6e87fcb77bfb2a0e8d",
+        "native_returned_hash": "ddc85401c876e99dfc5f0da38d2c67bb374116808895b7d98db8f31288b7603c",
+        "native_stop": "check_limit",
+        "native_checks": 4000,
+        "native_check_limit": 4000,
+        "local_optima": 0,
+        "native_proposed": 3853,
+        "native_accepted": 10,
+        "native_accepted_callbacks": 11,
+        "distinct_callback_assignments": 11
+      },
+      "alternative": {
+        "delta_prefix_hash": "c4475521229943d6311590900a4bca25d3ad6c2f8a0edb6f5d2a9661fec940f7",
+        "native_history_hash": "581ee06b4efc4063ae0d60fc6781894ba2861078316dfb6e87fcb77bfb2a0e8d",
+        "native_returned_hash": "ddc85401c876e99dfc5f0da38d2c67bb374116808895b7d98db8f31288b7603c",
+        "native_stop": "check_limit",
+        "native_checks": 4000,
+        "native_check_limit": 4000,
+        "local_optima": 0,
+        "native_proposed": 3853,
+        "native_accepted": 10,
+        "native_accepted_callbacks": 11,
+        "distinct_callback_assignments": 11
+      },
+      "same_final_plan": true,
+      "same_final_metrics": true
+    },
+    "S2": {
+      "same_seed_exact_replay": true,
+      "routing_seed": 2039517774,
+      "original_operator_seed": 1281741377,
+      "alternative_operator_seed": 1076252737,
+      "original": {
+        "delta_prefix_hash": "48fa3bc0b506e459f6f96ecf4d5ac581e2394720ef75a698185511aee04ead04",
+        "native_history_hash": "81ccc0f7821aeb67c36f16250fd475964129ca52d02da36aa569700eaa79a4c0",
+        "native_returned_hash": "82264ecc335767d733323464011604bfed63dba03ee46334a0694f10915b19db",
+        "native_stop": "check_limit",
+        "native_checks": 8000,
+        "native_check_limit": 8000,
+        "local_optima": 0,
+        "native_proposed": 7858,
+        "native_accepted": 8,
+        "native_accepted_callbacks": 9,
+        "distinct_callback_assignments": 9
+      },
+      "alternative": {
+        "delta_prefix_hash": "3592f502efb21e69dd84f9ad909d2572f3ada4df06d7f82676aaf8e1ce0898c8",
+        "native_history_hash": "81ccc0f7821aeb67c36f16250fd475964129ca52d02da36aa569700eaa79a4c0",
+        "native_returned_hash": "82264ecc335767d733323464011604bfed63dba03ee46334a0694f10915b19db",
+        "native_stop": "check_limit",
+        "native_checks": 8000,
+        "native_check_limit": 8000,
+        "local_optima": 0,
+        "native_proposed": 7858,
+        "native_accepted": 8,
+        "native_accepted_callbacks": 9,
+        "distinct_callback_assignments": 9
+      },
+      "same_final_plan": true,
+      "same_final_metrics": true
+    },
+    "S3": {
+      "same_seed_exact_replay": true,
+      "routing_seed": 2061018213,
+      "original_operator_seed": 626961264,
+      "alternative_operator_seed": 1710756762,
+      "original": {
+        "delta_prefix_hash": "369972fb5d7b63aaab6e4e7606884e6c82aeb4f1333feaa8316de5102b942c3f",
+        "native_history_hash": "c8e8db396c62c4b16722d7dbf49cc261a80c30349e9338076d640341e93126e2",
+        "native_returned_hash": "aaadf1fed0c9f6755f2a3bee11410b90746edcc6b1b4e0e9c31eb9a2ea97110d",
+        "native_stop": "check_limit",
+        "native_checks": 16000,
+        "native_check_limit": 16000,
+        "local_optima": 0,
+        "native_proposed": 15631,
+        "native_accepted": 22,
+        "native_accepted_callbacks": 23,
+        "distinct_callback_assignments": 23
+      },
+      "alternative": {
+        "delta_prefix_hash": "f8f2fff83ab8b7cbc3d0385309da493437bd095e38f296ad5f9373729998c5c8",
+        "native_history_hash": "c8e8db396c62c4b16722d7dbf49cc261a80c30349e9338076d640341e93126e2",
+        "native_returned_hash": "aaadf1fed0c9f6755f2a3bee11410b90746edcc6b1b4e0e9c31eb9a2ea97110d",
+        "native_stop": "check_limit",
+        "native_checks": 16000,
+        "native_check_limit": 16000,
+        "local_optima": 0,
+        "native_proposed": 15631,
+        "native_accepted": 22,
+        "native_accepted_callbacks": 23,
+        "distinct_callback_assignments": 23
+      },
+      "same_final_plan": true,
+      "same_final_metrics": true
+    }
+  }
+}

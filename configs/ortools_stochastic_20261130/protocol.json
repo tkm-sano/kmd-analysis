@@ -1,0 +1,17 @@
+{
+  "version": "ortools-stochastic-gls-20261130-v1",
+  "formal_v7_manifest_sha256": "bd834714b614d3bd7e1f7f8eae4b5de9afbdb90b9c9516b22b7b58c0aaa78e9f",
+  "ortools": "9.14.6206",
+  "scales": {"S1": [1000, 10, 2], "S2": [2000, 20, 4], "S3": [4000, 40, 8]},
+  "outer_trials": {"pilot": 5, "formal": 30},
+  "branches": 4,
+  "native_threads_per_branch": 1,
+  "custom_operator": ["RELOCATE", "EXCHANGE", "TWOOPT"],
+  "custom_neighbors_per_incumbent": 64,
+  "native_checks_total": "same as formal v7 C, divided exactly across four branches",
+  "max_physical_evaluations_per_branch": 70,
+  "reception_moves_per_branch": 20,
+  "native_deltas_recorded_per_branch": 32,
+  "seed_derivation": "sha256(version:stage:scale:outer:branch:purpose:nonce), first 8 bytes big-endian, mapped to 1..2147483646 with deterministic collision rejection",
+  "shots": 0
+}
