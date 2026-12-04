@@ -1,0 +1,44 @@
+{
+  "authorization": "METHOD_SCOPED_EXTERNAL_APPROVAL_REQUIRED",
+  "formal_execution": "HOLD",
+  "controller_python": "/home/takuma/kmd-analysis/.envs/quantum/bin/python",
+  "interpreters": {
+    "analysis": "/home/takuma/kmd-analysis/.conda/bin/python",
+    "classical": "/home/takuma/kmd-analysis/.envs/classical/bin/python",
+    "branch": "/home/takuma/kmd-analysis/.envs/quantum/bin/python"
+  },
+  "mirror": "/home/takuma/kmd-execution-mirrors/formal_J30_grouped_v7_20261126/frozen-source",
+  "execution_view": "/home/takuma/kmd-execution-mirrors/formal_J30_grouped_v7_20261126/frozen-source",
+  "output": "/home/takuma/kmd-analysis/output/iterative_d3/formal_J30_grouped_v7_20261126",
+  "runtime_registry": "/home/takuma/.local/state/kmd-d3/hayate/formal-v3-20261125",
+  "runtime_registry_host_scope": "hayate",
+  "native_threads": 1,
+  "controller_cpu": 4,
+  "worker_cpus": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "reserve_MiB": 40960,
+  "process_limits": {
+    "per_worker_rss_mib": 8192,
+    "tree_rss_mib": 32768,
+    "minimum_free_disk_gib": 1,
+    "wall_time_limit": null,
+    "predictive_time_exclusion": false
+  },
+  "frozen_solver_entry": "scripts/run_grouped_formal_v3.py",
+  "registered_preflight": "preflight",
+  "legacy_runtime_has_tmp_lease_path": false,
+  "enable_worker_entry_requires_later_approval_and_launcher_binding": true,
+  "methods": {
+    "C_Idual": "HOLD",
+    "D_classical": "HOLD",
+    "D_quantum": "HOLD"
+  },
+  "python_flags": [
+    "-I",
+    "-B"
+  ]
+}

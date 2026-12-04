@@ -172,7 +172,7 @@ def residuals(root, marker):
 
 
 @contextmanager
-def acquire(out, manifest_sha, policy, version, action):
+def acquire(out, manifest_sha, policy, version, action, *, python_flags=("-B",)):
     root=registry_path()
     fd=os.open(root/"LEASE.lock", os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600)
     marker=root/"ACTIVE.json"
@@ -203,7 +203,7 @@ def acquire(out, manifest_sha, policy, version, action):
         affinity=os.sched_getaffinity(0)
         try:
             os.sched_setaffinity(0,{policy["controller_cpu"]})
-            yield Lease(root,run,info,fd)
+            yield Lease(root,run,info,fd,python_flags=python_flags)
         finally:
             try:
                 os.sched_setaffinity(0,affinity)
@@ -219,11 +219,12 @@ def acquire(out, manifest_sha, policy, version, action):
 
 
 class Lease:
-    def __init__(self, root, run, info, fd):
+    def __init__(self, root, run, info, fd, *, python_flags=("-B",)):
         self.root=root
         self.run=run
         self.info=info
         self.fd=fd
+        self.python_flags=python_flags
 
     def spawn(self, command, job, worker_cpu, log, entry):
         job=job.resolve()
@@ -235,7 +236,7 @@ class Lease:
                                        scope=self.info["output"],run_id=self.info["run_id"],utc=time.time()))
         env=dict(os.environ,**{TOKEN:self.info["run_id"],FD:str(self.fd)})
         try:
-            return subprocess.Popen([sys.executable,"-B",str(entry),"_guard","--intent",str(intent)],
+            return subprocess.Popen([sys.executable,*self.python_flags,str(entry),"_guard","--intent",str(intent)],
                  cwd=entry.parent.parent,env=env,pass_fds=(self.fd,),stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
         except OSError as e:
             durable(intent/"SPAWN_FAILED.json",dict(reason=repr(e),utc=time.time()))
@@ -325,11 +326,13 @@ def guard(intent):
                 pass
 
     signal.signal(signal.SIGTERM,stop)
+    phase="worker_spawn"
     try:
         if stopped:
             return 130
         env=dict(os.environ,KMD_D3_LEASE_INTENT=str(intent))
         worker=subprocess.Popen(binding["command"],env=env,pass_fds=(fd,))
+        phase="worker_wait"
         if stopped:
             stop(signal.SIGTERM,None)
         code=worker.wait()
@@ -341,16 +344,37 @@ def guard(intent):
         durable(intent/"EXIT.json",dict(code=code,tree_drained=True,utc=time.time()))
         return code if code>=0 else 128-code
     except OSError as e:
-        durable(intent/"GUARD_ERROR.json",dict(reason=repr(e),utc=time.time()))
+        job=read(Path(binding["job"]))
+        durable(intent/"GUARD_ERROR.json",dict(
+            reason=repr(e),utc=time.time(),errno=e.errno,phase=phase,
+            run_id=lease["run_id"],intent_id=intent.name,job=binding["job"],
+            job_sha256=binding["job_sha256"],trial_id=job.get("trial"),
+            method=job.get("method"),branch=job.get("branch")))
         raise
 
 
-def supervise(lease, entry, jobs, directory, config):
+def supervise(lease, entry, jobs, directory, config, *, best_effort_logs=False):
     """Preserve v2 limits and finite-work behavior, with inherited tree ownership."""
-    executions=directory/"executions"
-    executions.mkdir(exist_ok=True)
-    attempt=executions/f"{len(list(executions.iterdir()))+1:03d}"
-    attempt.mkdir()
+    def log(operation):
+        try:
+            return operation()
+        except OSError as exc:
+            if not best_effort_logs:
+                raise
+            try:
+                print(f"RESOURCE_LOG_UNCONFIRMED: {exc}",file=sys.stderr,flush=True)
+            except OSError:
+                pass
+            return None
+
+    def log_directory():
+        executions=directory/"executions"
+        executions.mkdir(exist_ok=True)
+        attempt=executions/f"{len(list(executions.iterdir()))+1:03d}"
+        attempt.mkdir()
+        return attempt
+
+    attempt=log(log_directory)
     before=resource.getrusage(resource.RUSAGE_CHILDREN)
     start=time.perf_counter()
     cpu=time.process_time()
@@ -361,31 +385,39 @@ def supervise(lease, entry, jobs, directory, config):
     try:
         for i, item in enumerate(jobs):
             job=read(item["path"])
-            file=(attempt/f"process_{i}.log").open("x")
-            logs.append(file)
+            file=log(lambda:(attempt/f"process_{i}.log").open("x")) if attempt is not None else None
+            if file is not None:
+                logs.append(file)
             exe=config["classical_python"] if item["action"]=="_classical" else config["branch_python"]
-            command=[exe,"-B",str(entry),item["action"],"--job",str(item["path"])]
-            children.append(lease.spawn(command,item["path"],job["cpu"],file,entry))
-        with (attempt/"RESOURCES.jsonl").open("x") as trace:
-            while any(c.poll() is None for c in children):
-                trees=[supervisor_sample(c.pid) for c in children if c.poll() is None]
-                rss=sum(m["RSS_bytes"] for tree in trees for m in tree)
-                rss += supervisor_sample(os.getpid())[0]["RSS_bytes"]
-                peak=max(peak,rss)
-                trace.write(json.dumps(dict(elapsed_s=time.perf_counter()-start, tree_RSS_bytes=rss,worker_trees=trees))+"\n")
-                trace.flush()
-                if any(sum(m["RSS_bytes"] for m in tree)>limits["per_worker_rss_mib"]*MIB for tree in trees):
-                    reason="MEASURED_WORKER_RSS_LIMIT"
-                if rss>limits["tree_rss_mib"]*MIB:
-                    reason="MEASURED_TREE_RSS_LIMIT"
-                if shutil.disk_usage(directory).free<limits["minimum_free_disk_gib"]*2**30:
-                    reason="MEASURED_DISK_LIMIT"
-                if reason:
-                    for c in children:
-                        if c.poll() is None:
-                            c.terminate()
-                    break
-                time.sleep(.25)
+            command=[exe,*lease.python_flags,str(entry),item["action"],"--job",str(item["path"])]
+            children.append(lease.spawn(command,item["path"],job["cpu"],
+                                        file if file is not None else subprocess.DEVNULL,entry))
+        trace=log(lambda:(attempt/"RESOURCES.jsonl").open("x")) if attempt is not None else None
+        if trace is not None:
+            logs.append(trace)
+        while any(c.poll() is None for c in children):
+            trees=[supervisor_sample(c.pid) for c in children if c.poll() is None]
+            rss=sum(m["RSS_bytes"] for tree in trees for m in tree)
+            rss += supervisor_sample(os.getpid())[0]["RSS_bytes"]
+            peak=max(peak,rss)
+            if trace is not None:
+                line=json.dumps(dict(elapsed_s=time.perf_counter()-start,tree_RSS_bytes=rss,worker_trees=trees))
+                if log(lambda:trace.write(line+"\n")) is None:
+                    trace=None
+                else:
+                    log(trace.flush)
+            if any(sum(m["RSS_bytes"] for m in tree)>limits["per_worker_rss_mib"]*MIB for tree in trees):
+                reason="MEASURED_WORKER_RSS_LIMIT"
+            if rss>limits["tree_rss_mib"]*MIB:
+                reason="MEASURED_TREE_RSS_LIMIT"
+            if shutil.disk_usage(directory).free<limits["minimum_free_disk_gib"]*2**30:
+                reason="MEASURED_DISK_LIMIT"
+            if reason:
+                for c in children:
+                    if c.poll() is None:
+                        c.terminate()
+                break
+            time.sleep(.25)
         return [c.wait() for c in children],reason
     except BaseException:
         for c in children:
@@ -396,8 +428,9 @@ def supervise(lease, entry, jobs, directory, config):
         raise
     finally:
         for f in logs:
-            f.close()
+            log(f.close)
         end=resource.getrusage(resource.RUSAGE_CHILDREN)
-        dump(attempt/"RESOURCES.json",dict(run_id=lease.info["run_id"],wall_s=time.perf_counter()-start,
-            parent_CPU_s=time.process_time()-cpu,all_child_CPU_s=(end.ru_utime+end.ru_stime)-(before.ru_utime+before.ru_stime),
-            sampled_tree_RSS_MiB=peak/MIB,reason=reason,scope="sampled controller + managed guardian/worker trees"))
+        if attempt is not None:
+            log(lambda:dump(attempt/"RESOURCES.json",dict(run_id=lease.info["run_id"],wall_s=time.perf_counter()-start,
+                parent_CPU_s=time.process_time()-cpu,all_child_CPU_s=(end.ru_utime+end.ru_stime)-(before.ru_utime+before.ru_stime),
+                sampled_tree_RSS_MiB=peak/MIB,reason=reason,scope="sampled controller + managed guardian/worker trees")))
