@@ -1,0 +1,93 @@
+[
+  {
+    "group": "formal_or_selected",
+    "usage": "OR-v1のC_Idual採択経路・受領書・監督ログ",
+    "reason_retained": "配送経路・生実行記録",
+    "acquisition": "アクセス権を持つ研究者が保存済み原記録を原パスのまま取得。証拠となる生ログは再実行で置き換えない。",
+    "ledger_directory": "/home/takuma/kmd-analysis-integrity-backups/20261204_git_publication.1xI8a5",
+    "retained_storage": "/home/takuma/kmd-analysis",
+    "roots": [
+      "output/iterative_d3/formal_J30_grouped_v7_20261126/trials/<各正式試行>/C_Idual"
+    ],
+    "original_files": 1620,
+    "original_bytes": 139920171,
+    "ledger_name": "formal_or_selected.csv.gz",
+    "ledger_bytes": 64395,
+    "ledger_sha256": "fe6bccfe727df3aa9ca34e966b25ee7fa10509d64b42b4f16f209387db32a664"
+  },
+  {
+    "group": "formal_q_p2",
+    "usage": "Q-v7の90外側試行・全4探索枝。工程2〜6の参照",
+    "reason_retained": "測定ビット列・局所問題・配送経路・探索ログ",
+    "acquisition": "アクセス権を持つ研究者が保存済み原記録を原パスのまま取得。証拠となる生ログは再実行で置き換えない。",
+    "ledger_directory": "/home/takuma/kmd-analysis-integrity-backups/20261204_git_publication.1xI8a5",
+    "retained_storage": "/home/takuma/kmd-analysis",
+    "roots": [
+      "output/iterative_d3/qaoa_comparison_v7_common_reception_20261201/p2/trials"
+    ],
+    "original_files": 106950,
+    "original_bytes": 36375420431,
+    "ledger_name": "formal_q_p2.csv.gz",
+    "ledger_bytes": 5050118,
+    "ledger_sha256": "c8d6dd31ad1856dd9ec73c4d8aeaed974ba8991868b5df13a1e7650c2044ab60"
+  },
+  {
+    "group": "pilot_raw",
+    "usage": "工程2のT000計測前後。工程3以降の参照",
+    "reason_retained": "回帰照合に必要な採択計画・プロセス別の測定記録",
+    "acquisition": "アクセス権を持つ研究者が保存済み原記録を原パスのまま取得。証拠となる生ログは再実行で置き換えない。",
+    "ledger_directory": "/home/takuma/kmd-analysis-integrity-backups/20261204_git_publication.1xI8a5",
+    "retained_storage": "/home/takuma/kmd-analysis",
+    "roots": [
+      "output/iterative_d3/or_v15_q_v75_resource_pilot_20261203/OR-pilot",
+      "output/iterative_d3/or_v15_q_v75_resource_pilot_20261203/Q-baseline",
+      "output/iterative_d3/or_v15_q_v75_resource_pilot_20261203/Q-measured"
+    ],
+    "original_files": 7349,
+    "original_bytes": 2467889982,
+    "ledger_name": "pilot_raw.csv.gz",
+    "ledger_bytes": 346321,
+    "ledger_sha256": "f927f4001d1f14c3f2117bbfa6b5ccc01db5bad2df6fbb1f8425ef1a48f0f972"
+  },
+  {
+    "group": "detailed_retained",
+    "usage": "正式採択計画の配送先・配送員・配送便・時系列と資源記録",
+    "reason_retained": "100 MiB超の表を含む業務・資源の明細",
+    "acquisition": "アクセス権を持つ研究者が保存済み原記録を原パスのまま取得。証拠となる生ログは再実行で置き換えない。",
+    "ledger_directory": "/home/takuma/kmd-analysis-integrity-backups/20261204_git_publication.1xI8a5",
+    "retained_storage": "/home/takuma/kmd-analysis",
+    "roots": [
+      "output/iterative_d3/or_v1_q_v7_details_20261203/activity_events.csv",
+      "output/iterative_d3/or_v1_q_v7_details_20261203/delivery_metrics.csv",
+      "output/iterative_d3/or_v1_q_v7_details_20261203/computational_resources.csv",
+      "output/iterative_d3/or_v1_q_v7_details_20261203/driver_metrics.csv",
+      "output/iterative_d3/or_v1_q_v7_details_20261203/trip_metrics.csv"
+    ],
+    "original_files": 5,
+    "original_bytes": 461494368,
+    "ledger_name": "detailed_retained.csv.gz",
+    "ledger_bytes": 412,
+    "ledger_sha256": "864f144eadaf013a7a6f70b682d7d7b17e9f9e517ea94766971c98c96ae4e630"
+  },
+  {
+    "group": "formal_od_and_initial",
+    "usage": "正式OR-v1・Q-v7の規模別ODと共通初期計画",
+    "reason_retained": "道路・配送経路の個別入力",
+    "acquisition": "アクセス権を持つ研究者が保存済み原記録を原パスのまま取得。証拠となる生ログは再実行で置き換えない。",
+    "ledger_directory": "/home/takuma/kmd-analysis-integrity-backups/20261204_git_publication.1xI8a5",
+    "retained_storage": "/home/takuma/kmd-analysis",
+    "roots": [
+      "output/toc_delivery/ad_pipeline_20261112_route_v2/roads/inputs/S1",
+      "output/toc_delivery/ad_pipeline_20261112_route_v2/roads/inputs/S2",
+      "output/toc_delivery/ad_pipeline_20261112_route_v2/roads/inputs/S3",
+      "output/iterative_d3/formal_J30_grouped_v7_20261126/S1/B/plan.json",
+      "output/iterative_d3/formal_J30_grouped_v7_20261126/S2/B/plan.json",
+      "output/iterative_d3/formal_J30_grouped_v7_20261126/S3/B/plan.json"
+    ],
+    "original_files": 18,
+    "original_bytes": 365588714,
+    "ledger_name": "formal_od_and_initial.csv.gz",
+    "ledger_bytes": 1069,
+    "ledger_sha256": "58226ccf67ad0f1e48b3bad35f5d7421050f7303cff575a517816cc7afb15807"
+  }
+]
