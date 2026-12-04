@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 690" width="1030" height="690" role="img" aria-labelledby="title desc">
+<title id="title">OR-Tools基準の経済性成立領域</title>
+<desc id="desc">S2時間給条件。斜線が正の増分NPV、破線がゼロ。8時固定と受付開始の条件付き評価点を示す。</desc>
+<defs><pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M-3 3 L3 -3 M0 9 L9 0 M6 12 L12 6" stroke="#c3c3c3" stroke-width=".7"/></pattern></defs>
+<style>
+text {font-family:'Noto Sans JP','Droid Sans Fallback',sans-serif; fill:#151515;}
+.title {font-size:25px;font-weight:650;} .body {font-size:18px;} .small {font-size:14px;}
+.region {font-size:20px;font-weight:650; paint-order:stroke;stroke:white;stroke-width:5px;stroke-linejoin:round;}
+.axis {stroke:#171717;stroke-width:1.2;} .grid {stroke:#dfdfdf;stroke-width:.72;}
+.boundary {stroke:#151515;stroke-width:2;stroke-dasharray:8 4;}
+.guide {stroke:#424242;stroke-width:1.25;stroke-dasharray:2 4;}
+.point {stroke:#151515;stroke-width:1.7;fill:white;}
+</style>
+<rect x="0" y="0" width="1030" height="690" fill="white"/>
+<text class="title" x="60.000" y="44.000" text-anchor="start">図1　配送計画システムの経済性成立領域</text>
+<text class="body" x="60.000" y="77.000" text-anchor="start">比較基準 OR-Tools（OR-v1）　S2（2,000配送先）　時間給の反映率100%</text>
+<text class="small" x="60.000" y="102.000" text-anchor="start">365日・1試行／日・3年・実質5%　追加開発254.28万円・年追加保守19.83万円・追加古典計算費差0円</text>
+<polygon fill="url(#hatch)" points="471.733,506.000 960.000,139.085 960.000,506.000"/>
+<line class="grid" x1="120.000" y1="506.000" x2="960.000" y2="506.000"/>
+<line class="axis" x1="115.000" y1="506.000" x2="120.000" y2="506.000"/>
+<text class="small" x="108.000" y="511.000" text-anchor="end">0</text>
+<line class="grid" x1="120.000" y1="437.273" x2="960.000" y2="437.273"/>
+<line class="axis" x1="115.000" y1="437.273" x2="120.000" y2="437.273"/>
+<text class="small" x="108.000" y="442.273" text-anchor="end">2,000</text>
+<line class="grid" x1="120.000" y1="368.545" x2="960.000" y2="368.545"/>
+<line class="axis" x1="115.000" y1="368.545" x2="120.000" y2="368.545"/>
+<text class="small" x="108.000" y="373.545" text-anchor="end">4,000</text>
+<line class="grid" x1="120.000" y1="299.818" x2="960.000" y2="299.818"/>
+<line class="axis" x1="115.000" y1="299.818" x2="120.000" y2="299.818"/>
+<text class="small" x="108.000" y="304.818" text-anchor="end">6,000</text>
+<line class="grid" x1="120.000" y1="231.091" x2="960.000" y2="231.091"/>
+<line class="axis" x1="115.000" y1="231.091" x2="120.000" y2="231.091"/>
+<text class="small" x="108.000" y="236.091" text-anchor="end">8,000</text>
+<line class="grid" x1="120.000" y1="162.364" x2="960.000" y2="162.364"/>
+<line class="axis" x1="115.000" y1="162.364" x2="120.000" y2="162.364"/>
+<text class="small" x="108.000" y="167.364" text-anchor="end">10,000</text>
+<line class="grid" x1="120.000" y1="128.000" x2="120.000" y2="506.000"/>
+<line class="axis" x1="120.000" y1="506.000" x2="120.000" y2="511.000"/>
+<text class="small" x="120.000" y="533.000" text-anchor="middle">−2</text>
+<line class="grid" x1="225.000" y1="128.000" x2="225.000" y2="506.000"/>
+<line class="axis" x1="225.000" y1="506.000" x2="225.000" y2="511.000"/>
+<text class="small" x="225.000" y="533.000" text-anchor="middle">−1</text>
+<line class="grid" x1="330.000" y1="128.000" x2="330.000" y2="506.000"/>
+<line class="axis" x1="330.000" y1="506.000" x2="330.000" y2="511.000"/>
+<text class="small" x="330.000" y="533.000" text-anchor="middle">0</text>
+<line class="grid" x1="435.000" y1="128.000" x2="435.000" y2="506.000"/>
+<line class="axis" x1="435.000" y1="506.000" x2="435.000" y2="511.000"/>
+<text class="small" x="435.000" y="533.000" text-anchor="middle">1</text>
+<line class="grid" x1="540.000" y1="128.000" x2="540.000" y2="506.000"/>
+<line class="axis" x1="540.000" y1="506.000" x2="540.000" y2="511.000"/>
+<text class="small" x="540.000" y="533.000" text-anchor="middle">2</text>
+<line class="grid" x1="645.000" y1="128.000" x2="645.000" y2="506.000"/>
+<line class="axis" x1="645.000" y1="506.000" x2="645.000" y2="511.000"/>
+<text class="small" x="645.000" y="533.000" text-anchor="middle">3</text>
+<line class="grid" x1="750.000" y1="128.000" x2="750.000" y2="506.000"/>
+<line class="axis" x1="750.000" y1="506.000" x2="750.000" y2="511.000"/>
+<text class="small" x="750.000" y="533.000" text-anchor="middle">4</text>
+<line class="grid" x1="855.000" y1="128.000" x2="855.000" y2="506.000"/>
+<line class="axis" x1="855.000" y1="506.000" x2="855.000" y2="511.000"/>
+<text class="small" x="855.000" y="533.000" text-anchor="middle">5</text>
+<line class="grid" x1="960.000" y1="128.000" x2="960.000" y2="506.000"/>
+<line class="axis" x1="960.000" y1="506.000" x2="960.000" y2="511.000"/>
+<text class="small" x="960.000" y="533.000" text-anchor="middle">6</text>
+<line class="axis" x1="120.000" y1="128.000" x2="120.000" y2="506.000"/>
+<line class="axis" x1="120.000" y1="506.000" x2="960.000" y2="506.000"/>
+<line class="boundary" x1="471.733" y1="506.000" x2="960.000" y2="139.085"/>
+<line class="guide" x1="610.284" y1="506.000" x2="610.284" y2="401.884"/>
+<rect class="point" x="220.576" y="501.000" width="10" height="10"/>
+<circle class="point" cx="610.284" cy="506.000" r="6"/>
+<circle class="point" cx="610.284" cy="401.884" r="6"/>
+<text class="region" x="265.000" y="229.000" text-anchor="middle">不成立　増分NPV ＜ 0</text>
+<text class="region" x="833.000" y="431.000" text-anchor="middle">成立　増分NPV ＞ 0</text>
+<text class="small" x="225.576" y="485.000" text-anchor="middle">A　8:00固定</text>
+<text class="small" x="626.284" y="485.000" text-anchor="start">B　第1便受付開始</text>
+<text class="small" x="595.284" y="384.884" text-anchor="end">Bの上限 3,030円</text>
+<text class="body" x="540.000" y="570.000" text-anchor="middle">純労務費削減換算時間［人時／日］</text>
+<text class="body" x="39" y="320" transform="rotate(-90 39 320)" text-anchor="middle">QPU利用費用［円／計算試行］</text>
+<line class="boundary" x1="122.000" y1="605.000" x2="162.000" y2="605.000"/>
+<text class="small" x="175.000" y="611.000" text-anchor="start">増分NPV = 0　q=0の必要削減 1.350人時／日</text>
+<text class="small" x="120.000" y="642.000" text-anchor="start">□・○は q=0 の条件付き評価点。現行公開料金の参考額は表2に掲載。</text>
+<text class="small" x="120.000" y="665.000" text-anchor="start">未算入の実機連携費・追加固定費等を加えると、その分だけ成立領域は縮小する。</text>
+</svg>

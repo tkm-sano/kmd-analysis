@@ -1,0 +1,47 @@
+{
+  "preregistration_sha256": "4d4729570c3d754e40a78c7b698c11523da02b3c969ba83741ba4807c74e4abf",
+  "pinned_implementation": {
+    "scripts/stage2_resource_pilot_20261203/common.py": "c41fade21cca429baa83b203fc2a8d9d52d035f7e30027449d6d0cdf39afb5d4",
+    "scripts/stage2_resource_pilot_20261203/run_q.py": "1e7dc8dbffed5a360c07be08a73c6fc4930a38b81d0b622aab01b9c11af4296d",
+    "scripts/stage2_resource_pilot_20261203/register.py": "a66c4e7aa68eaa2cec6ac1d4bee1839ffad0d087f46e8f723fc4e02fcb9ec4f6",
+    "scripts/stage2_resource_pilot_20261203/probes.py": "973c26ee71e6d32f3609ab7194902c73c7ec37ee123a73f36123a818857c4898",
+    "scripts/stage2_resource_pilot_20261203/run_or.py": "8678a2dbfc68398706189e90089e0d71424840e7487bb34b757a8507d61ee333",
+    "scripts/stage2_resource_pilot_20261203/analyze.py": "6ea289e460c7ea900c1b136a68937230a1fb42bd64961f9159bdb125d3e26052"
+  },
+  "baseline_adapter": {
+    "run_q_baseline_effective.py": "ab99d2394636ffe36394a0f807b1146845ce2f709ff6fce7b342e9678454bf5e",
+    "common_baseline_effective.py": "c41fade21cca429baa83b203fc2a8d9d52d035f7e30027449d6d0cdf39afb5d4"
+  },
+  "runtime": {
+    "classical": {
+      "python": "/home/takuma/kmd-analysis/.envs/classical/bin/python",
+      "version": "3.11.15",
+      "machine": "x86_64",
+      "packages": {
+        "numpy": "2.3.1",
+        "scipy": "1.16.0",
+        "qiskit": "2.1.1",
+        "qiskit-aer": null,
+        "ortools": "9.14.6206"
+      },
+      "executable_sha256": "6b0bbf8a06eb5c567d19de51abda2476d18b8f4c2ddcb92bb3377bd8701e0331"
+    },
+    "quantum": {
+      "python": "/home/takuma/kmd-analysis/.envs/quantum/bin/python",
+      "version": "3.12.11",
+      "machine": "x86_64",
+      "packages": {
+        "numpy": "2.3.1",
+        "scipy": "1.16.0",
+        "qiskit": "2.1.1",
+        "qiskit-aer": "0.17.2",
+        "ortools": null
+      },
+      "executable_sha256": "0ee569fa7c832aaeb8b076ec2acf092aba8bd92c58d666dcb78d0b35a76162b3"
+    }
+  },
+  "host": "hayate",
+  "kernel": "6.8.0-151-generic",
+  "observed_utc": "2026-12-03T04:33:12.315437+00:00",
+  "loadavg": "118.17 111.86 108.34 116/17111 677134"
+}

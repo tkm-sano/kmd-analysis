@@ -1,0 +1,8 @@
+method,metric,purpose,implementation_change,existing_evidence,minimum_validation
+OR-v1 / Q-v7,outer_end_to_end_wall_s,試行全体の実経過時間の比較,親ループで投入・終了・採択・検証・公開の単調時計を記録。波と試行、共有I/Oを分離,OR監督区間とQ最長枝を参考値として使用,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+OR-v1 / Q-v7,outer_end_to_end_cpu_s,同一境界での累積CPU工数,親・全ワーカー・再試行を同時に計測し、親の共有工数を別計上,ORの監督親子とQの4枝のCPUを境界別に使用,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+OR-v1 / Q-v7,outer_concurrent_memory_peak,親と全ワーカーの同時メモリ容量,同一境界の同時RSSサンプルと集計定義を記録。サンプル間隔と共有ページを明示,OR監督中のサンプル最大とQ局所終了時のプロセス高水位を別に使用,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+OR-v1,exclusive_routing_and_cp_cpu_s,Routing・CP-SAT・評価の排他CPU配分,Routing呼出し・CP各段階・共通評価・I/Oに非侵襲の計測点を追加,ワーカー全体CPUを使用,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+Q-v7,simulator_and_retained_classical_cpu_wall,MPS・模擬測定と実機移行後に残る古典処理の分離,evolve・sample・数値診断・COBYLA・回路構築・復号・受付評価の排他CPUと壁時間を記録,正式の局所求解全体を使用。別系列のS2工程計測3件は本データに含めない,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+OR-v1 / Q-v7,candidate_timestamps_and_cpu,候補品質と時刻・積算CPUの関係,ORのRouting受理／CPコールバックとQの距離／受付段階に候補IDと計測点を追加,保存された段階・候補の順序を使用。ORの全内部候補とQの候補別計時は空欄,各規模・方式で登録済み1シード。未計測版と計測版を同条件で対照。Qは各4枝
+Q-v7,qpu_isa_depth_runtime_cost,対象機の技術・費用評価,回路変換の設定・ISA深さ・実機時間・通信・失敗を別計測。論理回路のオフライン変換を先行,正式SDKの測定命令追加前の深さを使用。実機は別の検証範囲,保存回路の対象機変換を先行し、実機計測は別条件で登録

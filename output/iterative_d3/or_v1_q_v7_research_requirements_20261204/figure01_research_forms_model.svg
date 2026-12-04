@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1275" height="758" viewBox="0 0 1275 758" role="img" aria-labelledby="title desc">
+<title id="title">形態IIの検証結果に基づく形態IIIへの検証条件の提示及び形態Iへの技術的要求の還元</title>
+<desc id="desc">形態Iから業務モデルへの適用、形態IIから実環境への条件提示と形態Iへの要求還元を実線で示す。実環境での検証に基づく形態II・Iへの更新は破線。</desc>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#202020"/></marker></defs>
+<style>
+ text {font-family:'Noto Sans JP','Droid Sans Fallback',sans-serif;fill:#161616;}
+ .title {font-size:25px;font-weight:650;} .subhead {font-size:16px;} .head {font-size:19px;font-weight:650;}
+ .body {font-size:16px;} .small,.edge-label,.legend {font-size:15px;}
+ .box {fill:#fff;stroke:#202020;stroke-width:1.35;}
+ .rule {fill:none;stroke:#777;stroke-width:.8;}
+ .arrow {fill:none;stroke:#202020;stroke-width:1.45;}
+ .future {stroke-dasharray:7 5;}
+</style>
+<rect width="1275" height="758" fill="#fff"/>
+<text class="title" x="60" y="44" text-anchor="start">形態IIの検証結果に基づく形態IIIへの検証条件の提示及び形態Iへの技術的要求の還元</text>
+<text class="subhead" x="60" y="74" text-anchor="start">ラストマイル配送計画　比較基準 OR-Tools（OR-v1）</text>
+<g id="form-I" aria-label="形態I　計算技術の検証">
+<rect class="box" x="60" y="165" width="345" height="307" rx="2"/>
+<text class="head" x="80" y="202" text-anchor="start">形態I　計算技術の検証</text>
+<text class="small" x="80" y="227" text-anchor="start">業務要件から計算技術を評価</text>
+<text class="body" x="80" y="263" text-anchor="start">古典計算技術・量子計算技術</text>
+<text class="body" x="80" y="290" text-anchor="start">計算資源・計算性能・計算費用</text>
+<path class="rule" d="M80 310 H385"/>
+<text class="body" x="80" y="340" text-anchor="start">局所候補の品質と計算量</text>
+<text class="body" x="80" y="368" text-anchor="start">回路変換と量子実機の処理</text>
+<text class="body" x="80" y="396" text-anchor="start">古典計算処理との接続と信頼性</text>
+</g>
+<g id="form-II" aria-label="形態II　業務モデルにおける検証">
+<rect class="box" x="465" y="165" width="345" height="307" rx="2"/>
+<text class="head" x="485" y="202" text-anchor="start">形態II　業務モデルにおける検証</text>
+<text class="small" x="485" y="227" text-anchor="start">本研究　計画品質・業務・経済性の評価</text>
+<text class="body" x="485" y="263" text-anchor="start">古典計算と量子計算の役割分担</text>
+<text class="body" x="485" y="290" text-anchor="start">受付調整による荷待ち時間の削減</text>
+<path class="rule" d="M485 310 H790"/>
+<text class="body" x="485" y="340" text-anchor="start">S2の総荷待ち時間　−155.341分</text>
+<text class="body" x="485" y="368" text-anchor="start">モデル拘束　8:00起点 ＋0.995人時</text>
+<text class="body" x="485" y="396" text-anchor="start">　　　　　 受付起点 −2.669人時</text>
+<text class="body" x="485" y="424" text-anchor="start">勤務・給与条件から計算費の上限を導出</text>
+</g>
+<g id="form-III" aria-label="形態III　実環境における検証">
+<rect class="box" x="870" y="165" width="345" height="307" rx="2"/>
+<text class="head" x="890" y="202" text-anchor="start">形態III　実環境における検証</text>
+<text class="small" x="890" y="227" text-anchor="start">今後　実際の業務システムと接続</text>
+<text class="body" x="890" y="263" text-anchor="start">荷量・積込設備・勤務と策定期限</text>
+<text class="body" x="890" y="290" text-anchor="start">配送業務と情報処理システムの適合</text>
+<path class="rule" d="M890 310 H1195"/>
+<text class="body" x="890" y="340" text-anchor="start">配送事業者の投資採算性</text>
+<text class="body" x="890" y="368" text-anchor="start">配送員の拘束・所得・負荷</text>
+<text class="body" x="890" y="396" text-anchor="start">受取人の希望時間帯への適合</text>
+<text class="body" x="890" y="424" text-anchor="start">便益・費用・リスクの配分と意思決定</text>
+</g>
+<path data-from="I" data-to="II" class="arrow observed" d="M231 165 V132 H551 V165" marker-end="url(#tip)"/>
+<text class="edge-label" x="391" y="120" text-anchor="middle">計算技術・アルゴリズムを業務モデルへ適用</text>
+<path data-from="II" data-to="III" class="arrow observed" d="M704 165 V132 H1041 V165" marker-end="url(#tip)"/>
+<text class="edge-label" x="873" y="120" text-anchor="middle">実環境の検証条件・評価指標を提示</text>
+<path data-from="II" data-to="I" class="arrow observed" d="M548 472 V531 H218 V472" marker-end="url(#tip)"/>
+<text class="edge-label" x="383" y="557" text-anchor="middle">業務・経済条件を技術的要求として還元</text>
+<path data-from="III" data-to="II" class="arrow future" d="M993 472 V582 H651 V472" marker-end="url(#tip)"/>
+<text class="edge-label" x="822" y="609" text-anchor="middle">実環境の結果を受け業務モデルと条件を更新</text>
+<path data-from="III" data-to="I" class="arrow future" d="M1215 401 H1241 V655 H34 V401 H60" marker-end="url(#tip)"/>
+<text class="edge-label" x="638" y="681" text-anchor="middle">実環境の結果を受け計算性能・費用・信頼性の要求を更新</text>
+<path class="arrow observed" d="M61 720 H103"/>
+<text class="legend" x="117" y="726" text-anchor="start">実施した適用・本研究の導出</text>
+<path class="arrow future" d="M411 720 H453"/>
+<text class="legend" x="467" y="726" text-anchor="start">今後の実環境検証による更新</text>
+</svg>

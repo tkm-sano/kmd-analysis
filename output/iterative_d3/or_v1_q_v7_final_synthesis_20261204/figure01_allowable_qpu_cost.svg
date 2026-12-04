@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="500" viewBox="0 0 730 500" role="img" aria-labelledby="title desc" xml:lang="ja">
+<title id="title">業務改善量と許容QPU利用費用の関係</title>
+<desc id="desc">S2の時間給条件における増分NPVゼロの境界線を示す。横軸に8:00固定と第1便受付始業の純労務費削減換算時間を示す。</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#171717"/></marker>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M 0 0 V 8" stroke="#aaa" stroke-width="2"/></pattern>
+</defs>
+<style>text {font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;fill:#171717} .label {font-weight:600} .line {fill:none;stroke:#171717;stroke-width:1.6} .grid {stroke:#d2d2d2;stroke-width:1} .future {stroke-dasharray:6 5} .box {fill:#fff;stroke:#171717;stroke-width:1.6} .shade {fill:#efefef}</style>
+<rect width="730" height="500" fill="#fff"/>
+<text x="103" y="32" font-size="18" text-anchor="start" class="label">S2・時間給を全額反映</text>
+<text x="103" y="58" font-size="17" text-anchor="start">QPU利用費用［円／計算試行］</text>
+<path class="grid" d="M 103 353.0 H 698"/>
+<text x="90" y="359.0" font-size="15" text-anchor="end">0</text>
+<path class="grid" d="M 103 299.731 H 698"/>
+<text x="90" y="305.731" font-size="15" text-anchor="end">1,000</text>
+<path class="grid" d="M 103 246.462 H 698"/>
+<text x="90" y="252.462" font-size="15" text-anchor="end">2,000</text>
+<path class="grid" d="M 103 193.192 H 698"/>
+<text x="90" y="199.192" font-size="15" text-anchor="end">3,000</text>
+<path class="grid" d="M 103 139.923 H 698"/>
+<text x="90" y="145.923" font-size="15" text-anchor="end">4,000</text>
+<path class="grid" d="M 103 86.654 H 698"/>
+<text x="90" y="92.654" font-size="15" text-anchor="end">5,000</text>
+<path d="M 435.481 353 H 698 V 77.775 Z" fill="url(#hatch)"/>
+<path class="line" d="M 435.481 353 L 698 77.775"/>
+<path class="line" d="M 103 76 V 353 H 698"/>
+<path class="line" d="M 161.333 353 v 7"/>
+<text x="161.333" y="378" font-size="15" text-anchor="middle">−1</text>
+<path class="line" d="M 278.0 353 v 7"/>
+<text x="278.0" y="378" font-size="15" text-anchor="middle">0</text>
+<path class="line" d="M 394.667 353 v 7"/>
+<text x="394.667" y="378" font-size="15" text-anchor="middle">1</text>
+<path class="line" d="M 511.333 353 v 7"/>
+<text x="511.333" y="378" font-size="15" text-anchor="middle">2</text>
+<path class="line" d="M 628.0 353 v 7"/>
+<text x="628.0" y="378" font-size="15" text-anchor="middle">3</text>
+<path class="line future" d="M 589.427 353 V 191.603 H 103"/>
+<circle cx="161.973" cy="353" r="5.4" fill="#fff" stroke="#171717" stroke-width="1.6"/>
+<circle cx="589.427" cy="353" r="5.4" fill="#171717" stroke="#171717" stroke-width="1.6"/>
+<circle cx="435.481" cy="353" r="5.4" fill="#fff" stroke="#171717" stroke-width="1.6"/>
+<circle cx="589.427" cy="191.603" r="5.4" fill="#fff" stroke="#171717" stroke-width="1.6"/>
+<text x="219" y="109" font-size="16" text-anchor="start">OR-Tools（ベースライン）に対する</text>
+<text x="219" y="132" font-size="17" text-anchor="start" class="label">増分NPV＝0の境界</text>
+<path class="line" d="M 429 127 H 526 L 651.333 126.7"/>
+<text x="362" y="223" font-size="17" text-anchor="start" class="label">3,029.83 円／試行</text>
+<text x="362" y="246" font-size="15" text-anchor="start">第1便受付始業での上限</text>
+<text x="185" y="283" font-size="17" text-anchor="start" class="label">1.350 人時／日</text>
+<text x="185" y="306" font-size="15" text-anchor="start">QPU利用費0円での下限</text>
+<path class="line" d="M 382 301 H 435.481 V 345"/>
+<text x="638" y="315" font-size="16" text-anchor="middle" class="label">成立域</text>
+<text x="400.5" y="412" font-size="18" text-anchor="middle">純労務費削減換算時間［人時／日］</text>
+<circle cx="109" cy="441" r="5.4" fill="#fff" stroke="#171717" stroke-width="1.6"/>
+<text x="123" y="448" font-size="16" text-anchor="start">8:00固定 −0.995</text>
+<circle cx="359" cy="441" r="5.4" fill="#171717" stroke="#171717" stroke-width="1.6"/>
+<text x="373" y="448" font-size="16" text-anchor="start">第1便受付始業 2.669</text>
+<text x="103" y="479" font-size="15" text-anchor="start">年間365日・1日1試行・評価3年・実質5%・追加古典計算費0円</text>
+</svg>

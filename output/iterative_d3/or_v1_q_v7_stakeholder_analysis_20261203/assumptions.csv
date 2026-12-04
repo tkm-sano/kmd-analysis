@@ -1,0 +1,18 @@
+ID,分類,区分,前提・仮定,根拠,留保
+A01,比較条件,実験条件,"OR-v1のC_IdualとQ-v7のD_quantum_common_reception_p2_v7。S1/S2/S3の同一需要・OD・配置・バースで各方式30試行。考察の主対象S2は2,000地点・20台・4基。",experiment_manifest.json,固定需要上の方式比較
+A02,比較条件,実験結果,OR-v1は規模内で全30件の物理ハッシュが一致。最小試行番号の代表物理計画とQの各試行を配送先IDで照合。方式間の外側試行番号は対応付けない。,trial_metrics.csv; delivery_metrics.csv,同一モデル配送先の比較
+A03,集計条件,分析上の仮定,試行内の業務平均とSDは稼働車両を分母とし、配置・非稼働は別掲。外側30件の平均と標本SDを別計算。車両スロット比較は両方式で稼働するIDのみ。,driver_metrics.csv,車両IDは同一人物を表す識別子ではない
+A04,業務時間,実験条件,活動は運転＋積込＋作業＋受付後荷待ち。受付前は8:00〜受付。その他は拠点で帰着後の休憩開始まで。休憩は60分で12:00〜13:00に開始。,data_dictionary.md; driver_metrics.csv,計画モデル上の時刻・活動
+A05,勤務条件,分析上の仮定,8:00起点及び第1便受付起点を同じ採択計画上で別計算。業務終了は最終帰着と休憩終了の遅い方。受付開始の勤務変更は現場実装の条件。,driver_metrics.csv,現場の始業・指揮命令・準備の有無は未確認
+A06,給与条件,分析上の仮定,所得維持は給与差0。時間比例はモデル拘束から休憩を除いた時間が全て同じ参照時給で支払われる場合。手当・残業割増・保証時間・所定外賃金は試算に含めない。,A07; https://jsite.mhlw.go.jp/gifu-roudoukyoku/content/contents/000674070.pdf#page=11,既存参照の条件付き例で実給与の推定とは区別
+A07,賃金参照,保存した公開情報の参照値,旧評価の賃金参照 1893 円／人時。使用者の平均労働費用は 2296.14 円／人時。,https://shigoto.mhlw.go.jp/Occupation/Detail?occupationId=483; https://www.mhlw.go.jp/toukei/itiran/roudou/jikan/syurou/21/dl/gaiyou03.pdf#page=1,賃金参照は賞与・残業分を含む統計。企業負担込み費用と個人の賃金を分ける
+A08,時間の配分,分析上の仮定,勤務を短縮し本人が時間を使える、追加業務に振る、給与を維持し緩衝時間を確保する、の条件を比較。配分比率や追加作業量は設定しない。,driver_metrics.csv; https://jsite.mhlw.go.jp/gifu-roudoukyoku/content/contents/000674070.pdf#page=11,指揮命令下の待機・追加業務は勤務記録で確認
+A09,配送サービス,実験条件,作業終了秒がモデル配完。Q−ORの符号で早期・後期・同時を分類。要約は試行内の全需要または対応IDが分母。,delivery_metrics.csv,配完率は需要のモデル上の処理率
+A10,受取人の成果,未確定,受取希望・在宅・実際の引渡し・再配達・満足・時刻変化の効用は未観測。早期化と後期化の便益の符号を一律に決めない。,https://www.mlit.go.jp/seisakutokatsu/freight/re_delivery_reduce.html; https://www.kuronekoyamato.co.jp/ytc/customer/redelivery/change/date/,公開情報で欠測を補完しない
+A11,拠点条件,実験条件,バースの8:00〜20:00の配置基数を分母。未使用も含め、待機・占有は半開区間の時間積分と最大を別集計。,berth_metrics.csv; activity_events.csv,設備の利用率と同時待機のピークは異なる
+A12,経済条件,既存の条件付き設定,1日1採用計画、年365計画、採用計画当たり各方式1外側試行。時間価値と距離比例電力費 4.62626 円／km。,economic_parameters.json; economic_results_s2.csv,年値は同等需要の日を置く。既存部分評価の2勤務条件を維持
+A13,時間の評価境界,既存の条件付き設定,開始調整は活動のみ、8:00固定は活動＋受付前を金額換算。表1の拘束には休憩・その他を含め、企業の価値・実支出・個人所得を別に扱う。,economic_results_s2.csv; trial_metrics.csv,追加費用・便益転換率・実際の価格と契約は未確定
+A14,計算資源,未確定,共通境界のCPU・wall・RSS、実機の課金秒・同等品質、Qの模擬と古典工程の正式区分は未取得。価格試算は旧資料の条件付き参照。,computational_resources.csv; resource_measurement_gaps.csv; cost_trial_references_s2.csv,補足Q CPU価格参照n=3は正式品質の30試行と区別
+A15,関係主体,分析上の仮定,技術提供者、経営者、拠点管理者、配送員、受取人。投資・配車・勤務配分・受取条件を決める権限と費用・便益・リスクの負担者を明示。,表3; 形態III条件,実主体の選好や交渉結果は未観測
+A16,法令との関係,公開情報,拘束や休息・運転の実地確認では改善基準告示と客観的勤怠を別途参照する。モデル休憩充足率はモデル上の計数。,https://driver-roudou-jikan.mhlw.go.jp/truck/notice; https://jsite.mhlw.go.jp/gifu-roudoukyoku/content/contents/000674070.pdf#page=11,本分析は実勤務の法令適合判定を扱わない
+A17,分布,分析上の仮定,時刻差は整数秒で、全Q試行×同一規模の配送先の記述分布から最近順位法のP50・P95を算出。試行×配送先を推測統計の独立標本に数えない。,delivery_metrics.csv; analysis_metrics.csv,同一配送先は30試行に反復して現れる
